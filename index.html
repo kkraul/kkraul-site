@@ -26,12 +26,13 @@ h1 .g{background:linear-gradient(90deg,#FF7A59,#FFCF4A,#3FE0D0,#7C5CFF);-webkit-
 .hero p{font-size:clamp(17px,2.2vw,20px);color:#A1A1B5;max-width:560px;margin:22px 0 0}
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:30px 0}
 .tile{border-radius:28px;padding:28px;position:relative;overflow:hidden}
-.game{grid-column:span 3;display:flex;flex-direction:column;background:linear-gradient(165deg,var(--c1),var(--c2));scroll-margin-top:20px}
+.games{grid-column:span 12;display:flex;flex-wrap:wrap;gap:16px}
+.game{flex:1 1 calc(33.333% - 11px);display:flex;flex-direction:column;background:linear-gradient(165deg,var(--c1),var(--c2));scroll-margin-top:20px}
 .game .top{display:flex;gap:12px;align-items:center}.game .top img{width:56px;height:56px;border-radius:14px;box-shadow:0 6px 16px #0006}
 .game h3{font-size:22px;margin:0;letter-spacing:-.5px;line-height:1.2}.game small{opacity:.8}
 .game p{font-size:15px;opacity:.88;margin:14px 0}
 .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.more{font-weight:700;font-size:14px;opacity:.85}
-.game .phone{margin:auto auto -28px;width:84%;height:330px;border-radius:26px 26px 0 0;overflow:hidden;border:6px solid #0007;border-bottom:0}
+.game .phone{margin:auto auto -28px;width:84%;max-width:250px;height:330px;border-radius:26px 26px 0 0;overflow:hidden;border:6px solid #0007;border-bottom:0}
 .game .phone img{width:100%;display:block}
 .btn{display:inline-flex;gap:9px;align-items:center;background:#000;color:#fff;padding:9px 15px;border-radius:12px;text-decoration:none;font-weight:700;line-height:1.1;transition:transform .15s}
 a.btn:hover{transform:translateY(-2px)}.btn small{display:block;font-size:10px;font-weight:500;opacity:.8}.btn.soon{background:#ffffff26;border:1px solid #ffffff40}
@@ -46,8 +47,10 @@ a.btn:hover{transform:translateY(-2px)}.btn small{display:block;font-size:10px;f
 .mail small{color:#A1A1B5}.mail h2{margin:0;font-size:28px;letter-spacing:-1px}
 .mail a{background:#fff;color:#0B0B12;padding:14px 22px;border-radius:14px;font-weight:800;text-decoration:none}
 footer{padding:20px 0 50px;color:#6B6B80;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:#A1A1B5;margin-left:16px;text-decoration:none}footer a:hover{color:#fff}
-@media (max-width:1100px){.game{grid-column:span 6}.app,.me{grid-column:span 12}}
-@media (max-width:640px){nav .links{display:none}.bento{grid-template-columns:1fr}.game,.game:last-of-type,.app,.me,.mail{grid-column:auto}.tile{padding:24px}.game .phone{margin-bottom:-24px;height:300px}.app h2{font-size:34px}footer a{margin:0 16px 0 0}}
+/* 3 por linha; se sobrar 1 no fim (4, 7, 10 jogos), as duas últimas linhas ficam 2+2 */
+.games:has(>.game:last-child:nth-child(3n+1))>.game:nth-last-child(-n+4){flex-basis:calc(50% - 8px)}
+@media (max-width:1100px){.games>.game,.games:has(>.game:last-child:nth-child(3n+1))>.game{flex-basis:calc(50% - 8px)}.app,.me{grid-column:span 12}}
+@media (max-width:640px){nav .links{display:none}.bento{grid-template-columns:1fr}.games>.game,.games:has(>.game:last-child:nth-child(3n+1))>.game{flex-basis:100%}.games,.app,.me,.mail{grid-column:auto}.tile{padding:24px}.game .phone{margin-bottom:-24px;height:300px}.app h2{font-size:34px}footer a{margin:0 16px 0 0}}
 </style>
 </head>
 <body>
@@ -55,6 +58,7 @@ footer{padding:20px 0 50px;color:#6B6B80;font-size:14px;display:flex;justify-con
 <nav><a class="logo" href="/">kkraul<i>.</i></a><div class="links"><a href="#jogos">Jogos</a><a href="#app">App</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></div></nav>
 <header class="hero"><h1>Jogos e apps<br><span class="g">para o seu bolso.</span></h1><p>Feitos por um desenvolvedor independente. Bonitos, leves e com um jeito de jogar com os amigos.</p></header>
 <main class="bento" id="jogos">
+<div class="games">
 <article class="tile game" style="--c1:#0A6C84;--c2:#03142B">
   <div class="top"><img src="/assets/mare-de-cores.png" alt="Ícone do Maré de Cores" width="56" height="56"><div><h3>Maré de Cores</h3><small>Quebra-cabeça de cores</small></div></div>
   <p>Separe os líquidos coloridos do fundo do mar. Mais de mil fases, desafio diário e ranking com os amigos.</p>
@@ -85,6 +89,7 @@ footer{padding:20px 0 50px;color:#6B6B80;font-size:14px;display:flex;justify-con
   <div class="row"><span class="btn soon"><svg viewBox="0 0 384 512" width="18" height="18" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Em breve na</small>App Store</span></span><a class="more" href="/arquivo-noir">Saiba mais</a></div>
   <div class="phone"><img src="/assets/arquivo-noir.jpg" alt="Tela do Arquivo Noir" loading="lazy"></div>
 </article>
+</div>
 <section class="tile app" id="app">
   <div><div class="eyebrow">APP</div><h2>kkraul-app</h2><p style="font-weight:700">Tempo, treino, dieta e mais</p><p>Organize a vida num só app: o dia, os treinos, a dieta, as compras, os pets, os veículos e o que você assiste, mesmo sem internet.</p>
   <div class="tagz"><span>Tempo</span><span>Treino</span><span>Dieta</span><span>Compras</span><span>Pets</span><span>Veículos</span></div></div>
