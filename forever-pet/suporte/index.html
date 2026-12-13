@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Suporte — Forever Pet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/forever-pet/icon.png">
+<style>
+:root{color-scheme:dark}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(170deg,#1C1410,#3A1A1E 55%,#6B1A28);color:#FFF4E6;min-height:100vh;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:40px 22px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+header img{width:64px;height:64px;border-radius:16px}
+h1{font-size:30px;margin:0;line-height:1.2} h2{font-size:20px;margin-top:32px;color:#FF8A8A} h3{font-size:17px;margin:22px 0 4px}
+a{color:#FF8A8A} .muted,.small{color:rgba(255,236,220,.7);font-size:14px}
+.card{background:rgba(42,24,24,.78);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px 22px;margin-top:20px}
+.btn{display:inline-block;background:linear-gradient(135deg,#FF8A8A,#D7263D);color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:16px;font-size:18px}
+.langs{display:flex;gap:8px;margin:0 0 10px}.langs a{padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);text-decoration:none;color:#FFF4E6;font-size:14px;font-weight:600}.langs a[aria-current=true]{background:#FFF4E6;color:#3A1A1E}
+.lang{display:none}.lang.on{display:block}
+</style></head>
+<body><main><header><img src="/forever-pet/icon.png" alt=""><div><h1 id="title">Suporte</h1><div class="muted">Forever Pet: Bichinho Virtual</div></div></header>
+<nav class="langs" aria-label="Idioma"><a href="#pt" data-l="pt">Português</a><a href="#en" data-l="en">English</a><a href="#es" data-l="es">Español</a></nav>
+<section class="lang" id="sec-pt" lang="pt">
+  <h3>Troquei de iPhone. Como recupero meus bichinhos?</h3>
+  <p>No iPhone novo, abra Ajustes › Salvar meus bichinhos na nuvem e entre com a mesma conta Apple.</p>
+  <h3>Comprei algo e não apareceu</h3>
+  <p>Abra a Loja › Especiais › Restaurar compras. Vagas e quartos do hotel voltam na hora.</p>
+  <h3>Meu bichinho virou estrelinha</h3>
+  <p>Ele fica guardado com carinho em Ajustes › Estrelinhas. O Amor Eterno, na loja, protege um bichinho para que ele fique para sempre.</p>
+  <h3>Contato</h3>
+  <p data-contact>E-mail de suporte: <span class="contact"><a href="mailto:kkraulapp@gmail.com">kkraulapp@gmail.com</a></span></p>
+  <p><a href="/forever-pet/privacidade#pt">Política de privacidade</a> · <a href="/forever-pet">Início</a></p>
+</section>
+<section class="lang" id="sec-en" lang="en">
+  <h3>I changed iPhones. How do I get my pets back?</h3>
+  <p>On the new iPhone, open Settings › Save my pets to the cloud and sign in with the same Apple account.</p>
+  <h3>I bought something and it didn't show up</h3>
+  <p>Open Shop › Specials › Restore purchases. Slots and hotel rooms come back right away.</p>
+  <h3>My pet became a little star</h3>
+  <p>They're kept with love in Settings › Little Stars. Forever Love, in the shop, protects a pet so they stay forever.</p>
+  <h3>Contact</h3>
+  <p data-contact>Support email: <span class="contact"><a href="mailto:kkraulapp@gmail.com">kkraulapp@gmail.com</a></span></p>
+  <p><a href="/forever-pet/privacidade#en">Privacy policy</a> · <a href="/forever-pet">Home</a></p>
+</section>
+<section class="lang" id="sec-es" lang="es">
+  <h3>Cambié de iPhone. ¿Cómo recupero mis mascotas?</h3>
+  <p>En el iPhone nuevo, abre Ajustes › Guardar mis mascotas en la nube y entra con la misma cuenta de Apple.</p>
+  <h3>Compré algo y no apareció</h3>
+  <p>Abre Tienda › Especiales › Restaurar compras. Los lugares y las habitaciones del hotel vuelven al instante.</p>
+  <h3>Mi mascota se convirtió en estrellita</h3>
+  <p>Queda guardada con cariño en Ajustes › Estrellitas. El Amor Eterno, en la tienda, protege a una mascota para que se quede para siempre.</p>
+  <h3>Contacto</h3>
+  <p data-contact>Correo de soporte: <span class="contact"><a href="mailto:kkraulapp@gmail.com">kkraulapp@gmail.com</a></span></p>
+  <p><a href="/forever-pet/privacidade#es">Política de privacidad</a> · <a href="/forever-pet">Inicio</a></p>
+</section>
+</main><script>{const T={"pt": "Suporte", "en": "Support", "es": "Soporte"};const pick=()=>{let l=location.hash.slice(1);if(!T[l]){const n=(navigator.language||'pt').slice(0,2);l=n==='pt'?'pt':n==='es'?'es':'en'}for(const s of document.querySelectorAll('.lang'))s.classList.toggle('on',s.id==='sec-'+l);for(const a of document.querySelectorAll('.langs a'))a.setAttribute('aria-current',String(a.dataset.l===l));document.getElementById('title').textContent=T[l];document.documentElement.lang=l==='pt'?'pt-BR':l};addEventListener('hashchange',pick);pick()}</script></body></html>

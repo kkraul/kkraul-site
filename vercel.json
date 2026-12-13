@@ -1,5 +1,17 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [{ "source": "/sudoku-duelo/d/:code", "destination": "/sudoku-duelo/d/index.html" }]
+  "rewrites": [
+    {
+      "source": "/sudoku-duelo/d/:code",
+      "destination": "/sudoku-duelo/d/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/forever-pet/politica-privacidade",
+      "destination": "/forever-pet/privacidade",
+      "permanent": true
+    }
+  ]
 }
