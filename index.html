@@ -1,1 +1,92 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>kkraul jogos</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font-family:system-ui,sans-serif;background:#03142B;color:#F4FAFF;min-height:100vh;display:flex;align-items:center;justify-content:center}a{color:#3FE0D0}main{text-align:center;padding:24px}</style></head><body><main><h1>Jogos kkraul</h1><p><a href="/mare-de-cores">Maré de Cores</a></p><p><a href="/sudoku-duelo">Sudoku Duelo</a></p><p><a href="/fabrica-estelar">Fábrica Estelar</a></p></main></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kkraul · jogos e apps</title>
+<meta name="description" content="Jogos e apps para celular feitos por Kepper Kraul: Maré de Cores, Sudoku Duelo, Fábrica Estelar e kkraul-app.">
+<meta property="og:title" content="kkraul · jogos e apps">
+<meta property="og:description" content="Jogos e apps para o seu bolso: Maré de Cores, Sudoku Duelo, Fábrica Estelar e kkraul-app.">
+<meta property="og:image" content="https://kkraul.com/assets/mare-de-cores.jpg">
+<meta name="theme-color" content="#0B0B12">
+<link rel="icon" href="/mare-de-cores/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:#0B0B12;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px}
+.logo{font-weight:800;font-size:24px;letter-spacing:-1px;text-decoration:none}.logo i{color:#FFCF4A;font-style:normal}
+nav .links a{color:#A1A1B5;margin-left:22px;font-weight:600;text-decoration:none}nav .links a:hover{color:#fff}
+.hero{padding:40px 0 30px}
+h1{font-size:clamp(46px,8vw,84px);line-height:.98;letter-spacing:-.04em;margin:0}
+h1 .g{background:linear-gradient(90deg,#FF7A59,#FFCF4A,#3FE0D0,#7C5CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(17px,2.2vw,20px);color:#A1A1B5;max-width:560px;margin:22px 0 0}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding:30px 0}
+.tile{border-radius:28px;padding:28px;position:relative;overflow:hidden}
+.game{grid-column:span 2;display:flex;flex-direction:column;background:linear-gradient(165deg,var(--c1),var(--c2));scroll-margin-top:20px}
+.game .top{display:flex;gap:12px;align-items:center}.game .top img{width:56px;height:56px;border-radius:14px;box-shadow:0 6px 16px #0006}
+.game h3{font-size:22px;margin:0;letter-spacing:-.5px;line-height:1.2}.game small{opacity:.8}
+.game p{font-size:15px;opacity:.88;margin:14px 0}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.more{font-weight:700;font-size:14px;opacity:.85}
+.game .phone{margin:24px auto -28px;width:78%;height:330px;border-radius:26px 26px 0 0;overflow:hidden;border:6px solid #0007;border-bottom:0}
+.game .phone img{width:100%;display:block}
+.btn{display:inline-flex;gap:9px;align-items:center;background:#000;color:#fff;padding:9px 15px;border-radius:12px;text-decoration:none;font-weight:700;line-height:1.1;transition:transform .15s}
+a.btn:hover{transform:translateY(-2px)}.btn small{display:block;font-size:10px;font-weight:500;opacity:.8}.btn.soon{background:#ffffff26;border:1px solid #ffffff40}
+.app{grid-column:span 4;background:linear-gradient(135deg,#FFCF4A,#FF7A59);color:#1A1006;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.app .eyebrow{font-weight:800;letter-spacing:1px;font-size:13px}.app h2{font-size:40px;margin:2px 0 0;letter-spacing:-1.5px}.app p{max-width:540px;margin:6px 0}
+.tagz span{display:inline-block;background:#1A100614;border-radius:99px;padding:5px 12px;margin:0 6px 6px 0;font-weight:700;font-size:13px}
+.app .row .btn{background:#1A1006}
+.me{grid-column:span 2;background:#1A1A26;border:1px solid #ffffff14;display:flex;flex-direction:column}
+.me h2{margin:0 0 8px;font-size:24px}.me p{color:#C7C7D6;font-size:15px;margin:0 0 18px;flex:1}
+.social a{display:inline-flex;align-items:center;gap:7px;color:#FFCF4A;font-weight:700;text-decoration:none;margin-right:18px}.social a:hover{text-decoration:underline}
+.mail{grid-column:span 6;background:#1A1A26;border:1px solid #ffffff14;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.mail small{color:#A1A1B5}.mail h2{margin:0;font-size:28px;letter-spacing:-1px}
+.mail a{background:#fff;color:#0B0B12;padding:14px 22px;border-radius:14px;font-weight:800;text-decoration:none}
+footer{padding:20px 0 50px;color:#6B6B80;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:#A1A1B5;margin-left:16px;text-decoration:none}footer a:hover{color:#fff}
+@media (max-width:960px){.game{grid-column:span 3}.game:last-of-type{grid-column:span 6}.app,.me{grid-column:span 6}}
+@media (max-width:640px){nav .links{display:none}.bento{grid-template-columns:1fr}.game,.game:last-of-type,.app,.me,.mail{grid-column:auto}.tile{padding:24px}.game .phone{margin-bottom:-24px;height:300px}.app h2{font-size:34px}footer a{margin:0 16px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="/">kkraul<i>.</i></a><div class="links"><a href="#jogos">Jogos</a><a href="#app">App</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></div></nav>
+<header class="hero"><h1>Jogos e apps<br><span class="g">para o seu bolso.</span></h1><p>Feitos no Brasil por um desenvolvedor independente. Bonitos, leves e com um jeito de jogar com os amigos.</p></header>
+<main class="bento" id="jogos">
+<article class="tile game" style="--c1:#0A6C84;--c2:#03142B">
+  <div class="top"><img src="/assets/mare-de-cores.png" alt="Ícone do Maré de Cores" width="56" height="56"><div><h3>Maré de Cores</h3><small>Quebra-cabeça de cores</small></div></div>
+  <p>Separe os líquidos coloridos do fundo do mar. Mais de mil fases, desafio diário e ranking com os amigos.</p>
+  <div class="row"><a class="btn" href="https://apps.apple.com/app/id6845692335" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" width="18" height="18" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Baixar na</small>App Store</span></a><a class="more" href="/mare-de-cores">Saiba mais</a></div>
+  <div class="phone"><img src="/assets/mare-de-cores.jpg" alt="Tela do Maré de Cores" loading="lazy"></div>
+</article>
+<article class="tile game" style="--c1:#2A1E6E;--c2:#070B1F">
+  <div class="top"><img src="/assets/sudoku-duelo.png" alt="Ícone do Sudoku Duelo" width="56" height="56"><div><h3>Sudoku Duelo</h3><small>Sudoku com duelo</small></div></div>
+  <p>O mesmo sudoku para você e um amigo: veja o “fantasma” do adversário, aprenda técnicas e revele quadros na galeria.</p>
+  <div class="row"><span class="btn soon"><svg viewBox="0 0 384 512" width="18" height="18" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Em breve na</small>App Store</span></span><a class="more" href="/sudoku-duelo">Saiba mais</a></div>
+  <div class="phone"><img src="/assets/sudoku-duelo.jpg" alt="Tela do Sudoku Duelo" loading="lazy"></div>
+</article>
+<article class="tile game" style="--c1:#3A1C7A;--c2:#05061A">
+  <div class="top"><img src="/assets/fabrica-estelar.png" alt="Ícone do Fábrica Estelar" width="56" height="56"><div><h3>Fábrica Estelar</h3><small>Fábrica espacial idle</small></div></div>
+  <p>Monte uma fábrica que produz até com o app fechado, ligue planetas com rotas de carga e exploda a estrela numa Supernova.</p>
+  <div class="row"><span class="btn soon"><svg viewBox="0 0 384 512" width="18" height="18" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Em breve na</small>App Store</span></span><a class="more" href="/fabrica-estelar">Saiba mais</a></div>
+  <div class="phone"><img src="/assets/fabrica-estelar.jpg" alt="Tela do Fábrica Estelar" loading="lazy"></div>
+</article>
+<section class="tile app" id="app">
+  <div><div class="eyebrow">APP</div><h2>kkraul-app</h2><p style="font-weight:700">Tempo, treino, dieta e mais</p><p>Organize a vida num só app: o dia, os treinos, a dieta, as compras, os pets, os veículos e o que você assiste, mesmo sem internet.</p>
+  <div class="tagz"><span>Tempo</span><span>Treino</span><span>Dieta</span><span>Compras</span><span>Pets</span><span>Veículos</span></div></div>
+  <div class="row"><a class="btn" href="https://apps.apple.com/br/app/id6834156837" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" width="18" height="18" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Baixar na</small>App Store</span></a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kkraul.kkraulapp" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" width="16" height="16" fill="currentColor"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg><span><small>Disponível no</small>Google Play</span></a></div>
+</section>
+<section class="tile me" id="sobre">
+  <h2>Sobre mim</h2>
+  <p>Oi, eu sou o Kepper Kraul, desenvolvedor de software com <span id="anos">14</span> anos de experiência.</p>
+  <div class="social"><a href="https://www.linkedin.com/in/kkraul/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a><a href="https://www.instagram.com/kkraul_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@kkraul_</a></div>
+</section>
+<section class="tile mail" id="contato"><div><small>Dúvidas, ideias ou parcerias</small><h2>Fale comigo</h2></div><a href="mailto:kkraulapp@gmail.com">kkraulapp@gmail.com</a></section>
+</main>
+<footer><span>© 2026 kkraul</span><span><a href="/mare-de-cores">Maré de Cores</a><a href="/sudoku-duelo">Sudoku Duelo</a><a href="/fabrica-estelar">Fábrica Estelar</a></span></footer>
+</div>
+<script>(function(){var d=new Date(),a=d.getFullYear()-2012-(d.getMonth()<5?1:0);if(a>14)document.getElementById("anos").textContent=a})();</script>
+</body>
+</html>
