@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Duelo — Arquivo Noir</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/arquivo-noir/icon.png">
+<meta property="og:title" content="Você foi desafiado no Arquivo Noir!">
+<meta property="og:description" content="Mesmo caso, quem descobre o culpado mais rápido? Aceite o duelo.">
+<meta property="og:image" content="https://kkraul.com/arquivo-noir/icon.png">
+<style>
+:root{color-scheme:dark}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(ellipse at 50% -10%,#3A2C1A,#14100B 55%,#0B0907);color:#F1E8D4;min-height:100vh;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:40px 22px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+header img{width:64px;height:64px;border-radius:16px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:30px;margin:0;line-height:1.2} h2{font-size:20px;margin-top:32px;color:#E3B04B}
+a{color:#E3B04B} .muted{color:rgba(241,232,212,.68);font-size:14px}
+.card{background:rgba(40,31,21,.8);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px 22px;margin-top:20px}
+.btn{display:inline-block;background:linear-gradient(135deg,#F2CB74,#C98E2A);color:#1F1A13;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:16px;font-size:18px}
+.code{font-size:40px;font-weight:900;letter-spacing:8px;color:#E3B04B;margin:6px 0 14px}
+
+.btn.soon{background:rgba(255,255,255,.12);color:inherit;border:1px dashed rgba(255,255,255,.35);cursor:default}
+</style></head>
+<body><main><header><img src="/arquivo-noir/icon.png" alt=""><div><h1>Você foi desafiado!</h1><div class="muted">Arquivo Noir</div></div></header>
+<div class="card" style="text-align:center">
+<p>Um amigo te chamou para um duelo: o mesmo caso, quem descobrir o culpado mais rápido ganha.</p>
+<div class="muted">Código do duelo</div>
+<div class="code" id="code">······</div>
+<p><a class="btn" id="open" href="arquivonoir://">Abrir no Arquivo Noir</a></p>
+<p class="muted">Ainda não tem o jogo? Ele chega em breve na App Store. Depois de instalar, toque em Duelos e digite o código acima.</p>
+</div>
+<p style="margin-top:28px"><a href="/arquivo-noir">Sobre o jogo</a> · <a href="/arquivo-noir/suporte">Suporte</a></p>
+<script>
+(function(){var m=location.pathname.match(/\/d\/([A-Za-z0-9]{6})/);var c=(m&&m[1])||new URLSearchParams(location.search).get('c')||'';
+c=c.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(!c)return;
+document.getElementById('code').textContent=c;var u='arquivonoir://d/'+c;document.getElementById('open').href=u;
+document.title='Duelo '+c+' — Arquivo Noir';})();
+</script></main></body></html>

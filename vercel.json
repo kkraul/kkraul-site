@@ -5,6 +5,10 @@
     {
       "source": "/sudoku-duelo/d/:code",
       "destination": "/sudoku-duelo/d/index.html"
+    },
+    {
+      "source": "/arquivo-noir/d/:code",
+      "destination": "/arquivo-noir/d/index.html"
     }
   ],
   "redirects": [
