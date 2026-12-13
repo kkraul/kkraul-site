@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 150" role="img" aria-label="Cachorrinho creme de bandana vermelha">
+        <ellipse cx="85" cy="140" rx="60" ry="8" fill="#000" opacity=".15"/>
+        <ellipse cx="85" cy="112" rx="46" ry="34" fill="#FBF3E6" stroke="#5A4030" stroke-width="4"/>
+        <circle cx="85" cy="66" r="44" fill="#FBF3E6" stroke="#5A4030" stroke-width="4"/>
+        <path d="M45 50 Q22 62 30 104 Q46 110 52 86 Z" fill="#B08660" stroke="#5A4030" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M125 50 Q148 62 140 104 Q124 110 118 86 Z" fill="#B08660" stroke="#5A4030" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M60 28 Q85 14 110 28 Q98 38 85 34 Q72 38 60 28 Z" fill="#B08660" stroke="#5A4030" stroke-width="3"/>
+        <circle cx="70" cy="64" r="6" fill="#3A2A20"/><circle cx="100" cy="64" r="6" fill="#3A2A20"/>
+        <circle cx="72" cy="62" r="2" fill="#fff"/><circle cx="102" cy="62" r="2" fill="#fff"/>
+        <ellipse cx="85" cy="78" rx="7" ry="5" fill="#3A2A20"/>
+        <path d="M78 86 Q85 92 92 86" fill="none" stroke="#5A4030" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="62" cy="80" r="6" fill="#F7A8C8" opacity=".7"/><circle cx="108" cy="80" r="6" fill="#F7A8C8" opacity=".7"/>
+        <path d="M50 98 Q85 112 120 98 L92 128 Q85 132 78 128 Z" fill="#B21F33" stroke="#5A4030" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
