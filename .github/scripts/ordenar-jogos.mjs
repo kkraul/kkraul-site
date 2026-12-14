@@ -37,7 +37,9 @@ async function report(frequency, reportDate) {
   });
   const r = await fetch(`https://api.appstoreconnect.apple.com/v1/salesReports?${q}`,
     { headers: { Authorization: `Bearer ${jwt}`, Accept: 'application/a-gzip' } });
-  if (r.status === 404) return null; // sem vendas no período ou relatório ainda não saiu
+  // 404: sem vendas no período ou relatório ainda não saiu. 410: relatório expirou
+  // (diário 365 dias, mensal 12 meses; anual fica para sempre).
+  if (r.status === 404 || r.status === 410) return null;
   if (!r.ok) throw new Error(`${frequency} ${reportDate}: HTTP ${r.status} ${await r.text()}`);
   return gunzipSync(Buffer.from(await r.arrayBuffer())).toString('utf8');
 }
@@ -70,14 +72,29 @@ const yesterday = new Date(today); yesterday.setUTCDate(today.getUTCDate() - 1);
 const thisMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
 const prevMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 1, 1));
 
-// Meses fechados: relatório mensal. O do mês passado pode ainda não ter saído; aí soma os diários.
-for (let m = new Date(`${START}-01T00:00:00Z`); m < thisMonth; m.setUTCMonth(m.getUTCMonth() + 1)) {
+// Mês fechado: relatório mensal. O do mês passado pode ainda não ter saído; aí soma os diários.
+async function addMonth(m, totals) {
   const t = await report('MONTHLY', ym(m));
-  if (t) addTsv(t, totals);
-  else if (m.getTime() === prevMonth.getTime()) {
+  if (t) return addTsv(t, totals);
+  if (m.getTime() === prevMonth.getTime()) {
     const end = new Date(thisMonth); end.setUTCDate(0);
     await addDaily(m, end, totals);
   }
+}
+
+const startYear = Number(START.slice(0, 4));
+const curYear = today.getUTCFullYear();
+// Anos fechados: relatório anual. Se ainda não saiu (começo de janeiro), soma os meses.
+for (let y = startYear; y < curYear; y++) {
+  const t = await report('YEARLY', String(y));
+  if (t) { addTsv(t, totals); continue; }
+  for (let m = new Date(Date.UTC(y, 0, 1)); m.getUTCFullYear() === y; m.setUTCMonth(m.getUTCMonth() + 1)) {
+    await addMonth(new Date(m), totals);
+  }
+}
+// Ano atual: meses fechados + dias do mês atual até ontem.
+for (let m = new Date(Date.UTC(curYear, 0, 1)); m < thisMonth; m.setUTCMonth(m.getUTCMonth() + 1)) {
+  await addMonth(new Date(m), totals);
 }
 if (yesterday >= thisMonth) await addDaily(thisMonth, yesterday, totals);
 
