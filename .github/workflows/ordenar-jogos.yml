@@ -1,0 +1,35 @@
+name: Ordenar jogos por downloads
+
+on:
+  schedule:
+    - cron: '0 12 * * *' # todo dia às 9h de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: ordenar-jogos
+
+jobs:
+  ordenar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ler downloads e reordenar
+        run: node .github/scripts/ordenar-jogos.mjs
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_VENDOR_NUMBER: ${{ secrets.ASC_VENDOR_NUMBER }}
+      - name: Publicar se a ordem mudou
+        run: |
+          if git diff --quiet index.html; then echo "Nada mudou."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Reordenar jogos por downloads"
+          git push
