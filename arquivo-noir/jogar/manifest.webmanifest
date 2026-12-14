@@ -1,0 +1,18 @@
+{
+  "name": "Arquivo Noir",
+  "short_name": "Arquivo Noir",
+  "description": "Casos de detetive no Rio dos anos 1950: descubra quem estava sozinho com a vítima e a arma.",
+  "lang": "pt-BR",
+  "id": "/arquivo-noir/jogar",
+  "start_url": "/arquivo-noir/jogar",
+  "scope": "/arquivo-noir/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0A09",
+  "theme_color": "#0B0A09",
+  "icons": [
+    { "src": "/arquivo-noir/jogar/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/arquivo-noir/jogar/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/arquivo-noir/jogar/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
