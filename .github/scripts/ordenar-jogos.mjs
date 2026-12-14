@@ -1,6 +1,7 @@
 // Reordena os cards de <div class="games"> em index.html pelo total de downloads
 // (primeiros downloads) de cada app na App Store, lido dos Sales Reports da
-// App Store Connect API. Cards sem link da App Store (em revisão) vão para o fim.
+// App Store Connect API. Empate: ordem alfabética. Cards sem link da App Store
+// (em revisão) vão para o fim, também em ordem alfabética.
 // Segredos: ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY, ASC_VENDOR_NUMBER.
 import { createSign } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
@@ -92,7 +93,7 @@ const ranked = cards.map((card, i) => {
   const name = card.match(/<h3>(.*?)<\/h3>/)?.[1];
   return { card, i, id, name, n: id ? (totals[id] || 0) : -1 };
 });
-ranked.sort((a, b) => b.n - a.n || a.i - b.i);
+ranked.sort((a, b) => b.n - a.n || (a.name || '').localeCompare(b.name || '', 'pt-BR'));
 for (const r of ranked) console.log(`${r.name}: ${r.n < 0 ? 'em revisão (fim)' : r.n}`);
 const out = html.replace(m[0], m[1] + ranked.map((r) => r.card).join('\n') + m[3]);
 if (out === html) console.log('Ordem já está certa.');
