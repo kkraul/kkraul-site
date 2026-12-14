@@ -24,12 +24,13 @@ a{color:#E3B04B} .muted{color:rgba(241,232,212,.68);font-size:14px}
 <div class="muted">Código do duelo</div>
 <div class="code" id="code">······</div>
 <p><a class="btn" id="open" href="arquivonoir://">Abrir no Arquivo Noir</a></p>
-<p class="muted">Ainda não tem o jogo? Ele chega em breve na App Store. Depois de instalar, toque em Duelos e digite o código acima.</p>
+<p><a class="btn soon" id="web" href="/arquivo-noir/jogar" style="cursor:pointer">Jogar no navegador</a></p>
+<p class="muted">Ainda não tem o jogo? Jogue no navegador agora (o duelo abre sozinho) ou instale pela App Store quando chegar e toque em Duelos com o código acima.</p>
 </div>
 <p style="margin-top:28px"><a href="/arquivo-noir">Sobre o jogo</a> · <a href="/arquivo-noir/suporte">Suporte</a></p>
 <script>
 (function(){var m=location.pathname.match(/\/d\/([A-Za-z0-9]{6})/);var c=(m&&m[1])||new URLSearchParams(location.search).get('c')||'';
 c=c.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(!c)return;
-document.getElementById('code').textContent=c;var u='arquivonoir://d/'+c;document.getElementById('open').href=u;
+document.getElementById('code').textContent=c;var u='arquivonoir://d/'+c;document.getElementById('open').href=u;document.getElementById('web').href='/arquivo-noir/jogar?c='+c;
 document.title='Duelo '+c+' — Arquivo Noir';})();
 </script></main></body></html>
