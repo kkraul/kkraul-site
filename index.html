@@ -59,11 +59,15 @@ footer{padding:20px 0 50px;color:#6B6B80;font-size:14px;display:flex;justify-con
 .app .icons svg{display:block;margin:0 auto 8px}
 .me p{max-width:860px}
 @media (max-width:900px){.app{grid-template-columns:1fr}.app .icons,.app .row{grid-column:1;grid-row:auto}}
+.insta{grid-column:1 / -1;background:linear-gradient(120deg,#7C3AED,#E1306C 55%,#F77737);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.insta small{opacity:.9;font-weight:600}.insta h2{margin:0;font-size:28px;letter-spacing:-1px}
+.insta a{display:inline-flex;align-items:center;gap:9px;background:#fff;color:#0B0B12;padding:14px 22px;border-radius:14px;font-weight:800;text-decoration:none}
+nav .links a.ig{color:#fff}footer a{display:inline-block;white-space:nowrap}nav .links a.ig svg,footer a.ig svg{vertical-align:-2px;margin-right:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a class="logo" href="/">kkraul<i>.</i></a><div class="links"><a href="#jogos">Jogos</a><a href="#app">App</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></div></nav>
+<nav><a class="logo" href="/">kkraul<i>.</i></a><div class="links"><a href="#jogos">Jogos</a><a href="#app">App</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a><a class="ig" href="https://www.instagram.com/kkraul.apps/" target="_blank" rel="noopener" aria-label="Instagram oficial @kkraul.apps"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@kkraul.apps</a></div></nav>
 <header class="hero"><h1>Jogos e apps<br><span class="g">para o seu bolso.</span></h1><p>Feitos por um desenvolvedor independente.<br>Bonitos, leves e com um jeito de jogar com os amigos.</p></header>
 <main class="bento" id="jogos">
 <section class="tile app" id="app">
@@ -108,12 +112,13 @@ footer{padding:20px 0 50px;color:#6B6B80;font-size:14px;display:flex;justify-con
   <h2>Sobre mim</h2>
   <p>Oi, eu sou Kepper Kraul, desenvolvedor de software com <span id="anos">14</span> anos de experiência. Crio jogos e apps com cuidado no visual e na experiência: partidas rápidas, desafios diários e sempre um jeito de jogar com os amigos.</p>
   <p>Depois de muitos anos construindo sistemas, resolvi criar os meus próprios jogos e apps, do jeito que eu gostaria de usar.</p>
-  <p>Novidades e bastidores dos próximos lançamentos estão no meu Instagram e LinkedIn.</p>
-  <div class="social"><a href="https://www.linkedin.com/in/kkraul/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a><a href="https://www.instagram.com/kkraul_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@kkraul_</a></div>
+  <p>Novidades e bastidores dos próximos lançamentos estão no Instagram oficial <a href="https://www.instagram.com/kkraul.apps/" target="_blank" rel="noopener" style="color:#FFCF4A;font-weight:700;text-decoration:none">@kkraul.apps</a>.</p>
+  <div class="social"><a href="https://www.linkedin.com/in/kkraul/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a><a href="https://www.instagram.com/kkraul_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram pessoal (@kkraul_)</a></div>
 </section>
+<section class="tile insta" id="instagram"><div><small>Instagram oficial dos jogos e apps</small><h2>Novidades, lançamentos e bastidores</h2></div><a href="https://www.instagram.com/kkraul.apps/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Seguir @kkraul.apps</a></section>
 <section class="tile mail" id="contato"><div><small>Dúvidas, ideias ou parcerias</small><h2>Fale comigo</h2></div><a href="mailto:kkraulapp@gmail.com">kkraulapp@gmail.com</a></section>
 </main>
-<footer><span>© 2026 kkraul</span><span><a href="/mare-de-cores">Maré de Cores</a><a href="/forever-pet">Forever Pet</a><a href="/sudoku-duelo">Sudoku Duelo</a><a href="/fabrica-estelar">Fábrica Estelar</a><a href="/arquivo-noir">Arquivo Noir</a></span></footer>
+<footer><span>© 2026 kkraul</span><span><a href="/mare-de-cores">Maré de Cores</a><a href="/forever-pet">Forever Pet</a><a href="/sudoku-duelo">Sudoku Duelo</a><a href="/fabrica-estelar">Fábrica Estelar</a><a href="/arquivo-noir">Arquivo Noir</a><a class="ig" href="https://www.instagram.com/kkraul.apps/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@kkraul.apps</a></span></footer>
 </div>
 <script>(function(){var d=new Date(),a=d.getFullYear()-2012-(d.getMonth()<5?1:0);if(a>14)document.getElementById("anos").textContent=a})();</script>
 </body>
