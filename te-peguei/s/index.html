@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Sala — Te Peguei!</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/te-peguei/icon.png">
+<meta property="og:title" content="Bora jogar Te Peguei!?">
+<meta property="og:description" content="Tem um sabotador na festa. Entre na sala com o código e descubra quem é.">
+<meta property="og:image" content="https://kkraul.com/te-peguei/icon.png">
+<style>
+:root{color-scheme:dark}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(ellipse at 50% -10%,#4B37A0,#1A1440 55%,#0F0B26);color:#FFFFFF;min-height:100vh;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:40px 22px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+header img{width:64px;height:64px;border-radius:16px}
+h1{font-size:30px;margin:0;line-height:1.2} h2{font-size:20px;margin-top:32px;color:#FFD166}
+a{color:#FFD166} .muted{color:rgba(255,255,255,.68);font-size:14px}
+.card{background:rgba(30,24,70,.82);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px 22px;margin-top:20px}
+.btn{display:inline-block;background:linear-gradient(135deg,#FFC24B,#FF8A00);color:#3A1600;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:16px;font-size:18px}
+.btn.soon{background:rgba(255,255,255,.12);color:inherit;border:1px dashed rgba(255,255,255,.35);cursor:default}
+.code{font-size:44px;font-weight:900;letter-spacing:10px;color:#FFD166;margin:6px 0 14px}
+</style></head>
+<body><main><header><img src="/te-peguei/icon.png" alt=""><div><h1>Você foi chamado pra festa!</h1><div class="muted">Te Peguei!</div></div></header>
+<div class="card" style="text-align:center">
+<p>Um amigo te chamou para uma sala do Te Peguei!. Tem um sabotador entre vocês: descubra quem é.</p>
+<div class="muted">Código da sala</div>
+<div class="code" id="code">····</div>
+<p><a class="btn" id="open" href="tepeguei://">Abrir no Te Peguei!</a></p>
+<p class="muted">Ainda não tem o jogo? Ele chega em breve na App Store. Depois de instalar, toque em Sala com amigos e digite o código acima.</p>
+</div>
+<p style="margin-top:28px"><a href="/te-peguei">Sobre o jogo</a> · <a href="/te-peguei/suporte">Suporte</a></p>
+<script>
+(function(){var m=location.pathname.match(/\/s\/([A-Za-z]{4})/);var c=(m&&m[1])||new URLSearchParams(location.search).get('c')||'';
+c=c.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);if(!c)return;
+document.getElementById('code').textContent=c;document.getElementById('open').href='tepeguei://s/'+c;
+document.title='Sala '+c+' — Te Peguei!';})();
+</script></main></body></html>

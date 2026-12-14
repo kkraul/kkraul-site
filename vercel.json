@@ -9,6 +9,10 @@
     {
       "source": "/arquivo-noir/d/:code",
       "destination": "/arquivo-noir/d/index.html"
+    },
+    {
+      "source": "/te-peguei/s/:code",
+      "destination": "/te-peguei/s/index.html"
     }
   ],
   "redirects": [
