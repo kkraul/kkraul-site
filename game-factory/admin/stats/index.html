@@ -40,7 +40,7 @@ select.btn{padding-right:10px}
 .login .link{background:none;border:0;color:var(--gold);font-weight:700;cursor:pointer;padding:0;margin-top:14px;font-size:14px}
 .msg{font-size:14px;margin-top:12px;min-height:20px}.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
 /* tabs */
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:thin}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 6px}
 .tab{display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;font-weight:700;font-size:14px}
 .tab img,.tab .all{width:26px;height:26px;border-radius:8px;display:block}
 .tab .all{background:linear-gradient(135deg,#FF7A59,#FFCF4A,#3FE0D0,#7C5CFF)}
@@ -154,6 +154,7 @@ const dshort = (s) => { const [y, m, d] = s.split('-'); return `${d}/${m}`; };
 const WD = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 const dlong = (s) => { const [y, m, d] = s.split('-').map(Number); return `${WD[new Date(y, m - 1, d).getDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`; };
 const ICON = (id) => `/${id}/icon.png`;
+const DEVICE_GAMES = ['forever-pet'];
 
 // ---------- sessão ----------
 let sess = null;
@@ -372,7 +373,7 @@ function overview() {
     return `<tr class="click" data-k="${esc(k)}"><td><span class="gm"><img src="${ICON(k)}" alt="">${esc(c.name)}</span></td>
       <td>${fmt(c.dau)}</td><td>${fmt(c.wau)}</td><td>${fmt(c.mau)}</td><td>${fmt(c.new_7d)}</td><td>${fmt(c.players_total)}</td>
       <td>${c.has_sessions ? fmin(c.minutes_7d) : '–'}</td><td>${r1?.eligible ? pct(r1.back, r1.eligible) : '–'}</td>
-      <td>${fmt(c.accounts?.linked)}</td><td>${dl[k] ? fmt(dl[k].d7) : '–'}</td><td>${dl[k] ? fmt(dl[k].total) : '–'}</td></tr>`;
+      <td>${DEVICE_GAMES.includes(k) ? "–" : fmt(c.accounts?.linked)}</td><td>${dl[k] ? fmt(dl[k].d7) : '–'}</td><td>${dl[k] ? fmt(dl[k].total) : '–'}</td></tr>`;
   }).join('');
   const acc = data.accounts;
   const apps = data.downloads.apps || [];
@@ -414,6 +415,7 @@ function render() {
     x.max_level != null && stat('Maior nível', fmt(x.max_level)),
     x.no_ads != null && x.no_ads > 0 && stat('Sem anúncios (comprou)', fmt(x.no_ads)),
   ].filter(Boolean).join('');
+  const device = DEVICE_GAMES.includes(k); // jogo com banco próprio: sem contas/salvos deste banco
   const quit = (x.quit_levels || []).map((q) => ({ label: 'Nível ' + q.level, n: q.players }));
   const days = data.days;
 
@@ -442,8 +444,8 @@ function render() {
     <div class="card c4"><h2>Voltam depois da 1ª vez</h2><div class="ret">${retCell(1, 'no dia 1')}${retCell(7, 'no dia 7')}${retCell(30, 'no dia 30')}</div>
       <div class="sub faint" style="margin-top:10px;font-size:12px">Contam só os jogadores que já tiveram tempo de voltar.</div></div>
     <div class="card c4"><h2>Contas dos jogadores</h2>
-      ${rows([{ label: 'Convidado', n: a.guest, color: 'var(--faint)' }, { label: 'Apple', n: a.apple, color: 'var(--s1)' }, { label: 'Google', n: a.google, color: 'var(--s2)' }, { label: 'E-mail', n: a.email, color: 'var(--s3)' }])}
-      <div class="sub muted" style="margin-top:10px;font-size:13px">${pct(a.linked, (a.linked || 0) + (a.guest || 0))} com login · ${fmt(a.linked_7d)} novos logins em 7 dias</div></div>
+      ${device ? '<div class="empty">Este jogo tem banco próprio; aqui cada aparelho conta como um jogador.</div>' : `${rows([{ label: 'Convidado', n: a.guest, color: 'var(--faint)' }, { label: 'Apple', n: a.apple, color: 'var(--s1)' }, { label: 'Google', n: a.google, color: 'var(--s2)' }, { label: 'E-mail', n: a.email, color: 'var(--s3)' }])}
+      <div class="sub muted" style="margin-top:10px;font-size:13px">${pct(a.linked, (a.linked || 0) + (a.guest || 0))} com login · ${fmt(a.linked_7d)} novos logins em 7 dias</div>`}</div>
     <div class="card c4"><h2>Onde jogaram (7 dias)</h2>
       ${rows([{ label: 'iPhone', n: pf.app, color: 'var(--s1)' }, { label: 'Navegador (web)', n: pf.web, color: 'var(--s4)' }])}
       ${(c.versions_7d || []).length ? `<h2 style="margin-top:16px">Versões do app</h2>${rows(c.versions_7d.map((v) => ({ label: v.v, n: v.n })), 'var(--s7)')}` : ''}</div>
@@ -467,7 +469,7 @@ function render() {
   ${isAll ? overview() : `
   <div class="sec-title">Números do ${esc(c.name)}</div>
   <div class="grid">
-    <div class="card c${quit.length ? 8 : 12}">${gameStats || prog ? `<div class="stats">${prog}${gameStats}</div>` : '<div class="empty">Sem números extras</div>'}</div>
+    <div class="card c${quit.length ? 8 : 12}">${device ? '<div class="empty">Números próprios do jogo (contas, amigos, presentes) ficam no banco dele e ainda não entram aqui.</div>' : gameStats || prog ? `<div class="stats">${prog}${gameStats}</div>` : '<div class="empty">Sem números extras</div>'}</div>
     ${quit.length ? `<div class="card c4"><h2>Onde pararam de jogar <span class="faint">(sem abrir há 7+ dias)</span></h2>${rows(quit, 'var(--s8, #eb6263)')}</div>` : ''}
   </div>`}`;
 
