@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B0B12">
+<title>Estatísticas · Game Factory</title>
+<link rel="icon" href="/mare-de-cores/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0B0B12;--card:#1A1A26;--card2:#222233;--line:#ffffff14;--grid:#ffffff10;
+  --text:#F4F4F8;--muted:#A1A1B5;--faint:#6B6B80;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;
+  --good:#0aac23;--bad:#eb6263;--gold:#FFCF4A;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 8px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.8px;text-decoration:none;color:var(--text)}.logo i{color:var(--gold);font-style:normal}
+.logo small{font-weight:600;font-size:14px;color:var(--muted);letter-spacing:0;margin-left:8px}
+.hdr-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:14px}
+.btn:hover{border-color:#ffffff33}.btn.primary{background:var(--gold);color:#1A1006;border:0}.btn.primary:hover{filter:brightness(1.05)}
+.btn[disabled]{opacity:.5;cursor:default}
+select.btn{padding-right:10px}
+.muted{color:var(--muted)}.faint{color:var(--faint)}
+/* login */
+.login{max-width:380px;margin:12vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.login h1{font-size:24px;margin:0 0 4px;letter-spacing:-.6px}.login p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.login label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+.login input{width:100%;background:var(--bg);border:1px solid #ffffff26;border-radius:12px;padding:12px 14px;font-size:16px;outline:none}
+.login input:focus{border-color:var(--gold)}
+.login .btn.primary{width:100%;margin-top:18px;padding:12px}
+.login .link{background:none;border:0;color:var(--gold);font-weight:700;cursor:pointer;padding:0;margin-top:14px;font-size:14px}
+.msg{font-size:14px;margin-top:12px;min-height:20px}.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:thin}
+.tab{display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;font-weight:700;font-size:14px}
+.tab img,.tab .all{width:26px;height:26px;border-radius:8px;display:block}
+.tab .all{background:linear-gradient(135deg,#FF7A59,#FFCF4A,#3FE0D0,#7C5CFF)}
+.tab[aria-selected=true]{background:var(--text);color:var(--bg)}
+h2{font-size:15px;margin:0 0 12px;color:var(--muted);font-weight:700;letter-spacing:.2px}
+h2 b{color:var(--text)}
+.sec-title{font-size:20px;letter-spacing:-.4px;margin:28px 0 12px;font-weight:800}
+.sec-title small{font-size:13px;font-weight:600;color:var(--muted);margin-left:8px;letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media (max-width:980px){.c3{grid-column:span 6}.c4,.c6,.c8{grid-column:span 12}}
+@media (max-width:560px){.grid{gap:10px}.c3{grid-column:span 6}.card{padding:14px;border-radius:16px}.kpi .val{font-size:26px}.kpi .sub{font-size:12px}}
+.kpi .lbl{font-size:13px;font-weight:700;color:var(--muted)}
+.kpi .val{font-size:34px;font-weight:800;letter-spacing:-1.2px;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.delta{font-weight:700}.delta.up{color:var(--good)}.delta.down{color:var(--bad)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .tip{position:absolute;pointer-events:none;background:#0B0B12f2;border:1px solid #ffffff2a;border-radius:10px;padding:7px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:2}
+.chart .tip b{font-variant-numeric:tabular-nums}
+.axis{fill:var(--faint);font-size:11px}
+.empty{color:var(--faint);font-size:14px;padding:22px 0;text-align:center}
+.note{font-size:13px;color:var(--muted);background:#FFCF4A14;border:1px solid #FFCF4A33;border-radius:12px;padding:10px 12px;margin-top:10px}
+.rows{display:flex;flex-direction:column;gap:9px}
+.r{display:grid;grid-template-columns:minmax(110px,1fr) 2fr auto;gap:10px;align-items:center;font-size:14px}
+.r .bar{height:10px;background:#ffffff0d;border-radius:5px;overflow:hidden}
+.r .bar i{display:block;height:100%;border-radius:5px;background:var(--s1)}
+.r .n{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;min-width:48px}
+.ret{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.ret div{background:var(--card2);border-radius:14px;padding:12px 6px}
+.ret b{display:block;font-size:26px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.ret span{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.stat{background:var(--card2);border-radius:14px;padding:12px 14px}
+.stat span{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.stat b{font-size:22px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--muted);font-weight:700;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.click{cursor:pointer}tr.click:hover td{background:#ffffff06}
+td .gm{display:flex;align-items:center;gap:8px;font-weight:700}td .gm img{width:24px;height:24px;border-radius:7px}
+.tbl{overflow-x:auto}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin:-4px 0 8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+footer{color:var(--faint);font-size:13px;margin-top:30px;line-height:1.7}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #ffffff33;border-top-color:var(--gold);border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px}
+@keyframes s{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- LOGIN -->
+<section id="login" class="login hidden">
+  <h1>Estatísticas</h1>
+  <p>Área restrita do Game Factory.</p>
+  <form id="f-login" autocomplete="on">
+    <label for="u">Usuário</label>
+    <input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="p">Senha</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn primary" type="submit">Entrar</button>
+  </form>
+  <button class="link" id="go-code" type="button">Primeiro acesso ou esqueci a senha</button>
+
+  <form id="f-code" class="hidden">
+    <p id="code-info" style="margin-top:14px"></p>
+    <label for="c">Código de 6 dígitos</label>
+    <input id="c" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
+    <label for="p1">Nova senha (mínimo 8 caracteres)</label>
+    <input id="p1" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="p2">Repita a nova senha</label>
+    <input id="p2" type="password" autocomplete="new-password" minlength="8" required>
+    <button class="btn primary" type="submit">Salvar senha e entrar</button>
+  </form>
+  <div class="msg" id="login-msg" role="status"></div>
+</section>
+
+<!-- PAINEL -->
+<section id="app" class="hidden">
+  <header>
+    <a class="logo" href="/">kkraul<i>.</i><small>Game Factory · estatísticas</small></a>
+    <div class="hdr-r">
+      <select class="btn" id="days" aria-label="Período dos gráficos">
+        <option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option>
+      </select>
+      <button class="btn" id="reload" type="button">Atualizar</button>
+      <button class="btn" id="logout" type="button">Sair</button>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <main id="view"><p class="muted" style="padding:40px 0"><span class="spin"></span> Carregando…</p></main>
+  <footer id="foot"></footer>
+</section>
+</div>
+
+<script>
+(() => {
+const SB = 'https://imoapyvjkkzbzgujvlof.supabase.co';
+const KEY = 'sb_publishable_JJlShHls_b7jCs1JIc4GQw_tmk_17GR';
+const LS = 'gf-admin-session';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = new Intl.NumberFormat('pt-BR');
+const fmt = (n) => (n == null || Number.isNaN(+n)) ? '–' : nf.format(Math.round(+n));
+const pct = (a, b) => b ? Math.round((100 * a) / b) + '%' : '–';
+const dshort = (s) => { const [y, m, d] = s.split('-'); return `${d}/${m}`; };
+const WD = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const dlong = (s) => { const [y, m, d] = s.split('-').map(Number); return `${WD[new Date(y, m - 1, d).getDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`; };
+const ICON = (id) => `/${id}/icon.png`;
+
+// ---------- sessão ----------
+let sess = null;
+try { sess = JSON.parse(localStorage.getItem(LS) || 'null'); } catch {}
+const save = (s) => { sess = s; s ? localStorage.setItem(LS, JSON.stringify(s)) : localStorage.removeItem(LS); };
+const fromTokens = (t) => ({ access: t.access_token, refresh: t.refresh_token, exp: jwtExp(t.access_token) });
+function jwtExp(t) { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp * 1000; } catch { return Date.now() + 30 * 60e3; } }
+
+async function refresh() {
+  if (!sess?.refresh) return false;
+  const r = await fetch(`${SB}/auth/v1/token?grant_type=refresh_token`, {
+    method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refresh_token: sess.refresh }) });
+  if (!r.ok) { save(null); return false; }
+  save(fromTokens(await r.json())); return true;
+}
+async function token() {
+  if (!sess) return null;
+  if (Date.now() > sess.exp - 60e3 && !(await refresh())) return null;
+  return sess.access;
+}
+async function api(path, body, method = 'POST') {
+  for (let i = 0; i < 2; i++) {
+    const t = await token();
+    if (!t) throw new Error('auth');
+    const r = await fetch(SB + path, { method, headers: { apikey: KEY, Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (r.status === 401 && i === 0) { if (!(await refresh())) throw new Error('auth'); continue; }
+    const j = await r.json().catch(() => null);
+    if (!r.ok) throw new Error(j?.message?.includes('forbidden') ? 'forbidden' : (j?.message || j?.msg || 'HTTP ' + r.status));
+    return j;
+  }
+}
+async function fn(body) {
+  const r = await fetch(`${SB}/functions/v1/admin-login`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  return { status: r.status, ...j };
+}
+
+// ---------- login ----------
+const msg = (t, cls = 'err') => { const m = $('#login-msg'); m.textContent = t; m.className = 'msg ' + cls; };
+function showLogin(text) {
+  $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
+  if (text) msg(text);
+  setTimeout(() => ($('#u').value ? $('#p') : $('#u')).focus(), 50);
+}
+const ERR = { bad_login: 'Usuário ou senha incorretos.', bad_code: 'Código incorreto ou vencido.', too_many: 'Muitas tentativas. Espere alguns minutos.', send_failed: 'Não consegui mandar o código. Tente de novo.' };
+$('#f-login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const b = e.submitter || $('#f-login button'); b.disabled = true; msg('');
+  try {
+    const r = await fn({ op: 'login', username: $('#u').value, password: $('#p').value });
+    if (r.access_token) { save(fromTokens(r)); $('#p').value = ''; start(); }
+    else msg(ERR[r.error] || 'Não deu para entrar.');
+  } catch { msg('Sem conexão.'); } finally { b.disabled = false; }
+});
+$('#go-code').addEventListener('click', async () => {
+  const u = $('#u').value.trim();
+  if (!u) { msg('Digite o usuário primeiro.'); $('#u').focus(); return; }
+  $('#go-code').disabled = true; msg('');
+  try {
+    const r = await fn({ op: 'send_code', username: u });
+    if (r.sent) {
+      $('#f-code').classList.remove('hidden'); $('#f-login').classList.add('hidden'); $('#go-code').classList.add('hidden');
+      $('#code-info').textContent = r.to ? `Mandei um código para ${r.to}. Ele vale por alguns minutos.` : 'Se o usuário existir, um código foi enviado para o e-mail dele.';
+      $('#c').focus();
+    } else msg(ERR[r.error] || 'Não consegui mandar o código.');
+  } catch { msg('Sem conexão.'); } finally { $('#go-code').disabled = false; }
+});
+$('#f-code').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if ($('#p1').value !== $('#p2').value) return msg('As senhas não são iguais.');
+  if ($('#p1').value.length < 8) return msg('A senha precisa de pelo menos 8 caracteres.');
+  const b = $('#f-code button'); b.disabled = true; msg('');
+  try {
+    const r = await fn({ op: 'verify', username: $('#u').value, code: $('#c').value });
+    if (!r.access_token) { msg(ERR[r.error] || 'Código inválido.'); return; }
+    save(fromTokens(r));
+    await api('/auth/v1/user', { password: $('#p1').value }, 'PUT');
+    msg('Senha salva.', 'ok');
+    $('#f-code').classList.add('hidden'); $('#f-login').classList.remove('hidden'); $('#go-code').classList.remove('hidden');
+    $('#c').value = $('#p1').value = $('#p2').value = '';
+    start();
+  } catch (err) { msg(String(err.message).includes('weak') || String(err.message).includes('Password') ? 'Senha fraca. Use letras e números.' : 'Não consegui salvar a senha: ' + err.message); }
+  finally { b.disabled = false; }
+});
+$('#logout').addEventListener('click', async () => {
+  try { const t = await token(); if (t) await fetch(`${SB}/auth/v1/logout`, { method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${t}` } }); } catch {}
+  save(null); data = null; showLogin('');
+});
+
+// ---------- dados ----------
+let data = null, cur = '*';
+async function load() {
+  $('#reload').disabled = true;
+  try {
+    data = await api('/rest/v1/rpc/admin_dashboard', { p_days: +$('#days').value });
+    if (!data.keys.includes(cur)) cur = '*';
+    renderTabs(); render();
+  } catch (e) {
+    if (e.message === 'auth') return showLogin('Sua sessão acabou. Entre de novo.');
+    if (e.message === 'forbidden') { save(null); return showLogin('Esta conta não tem acesso ao painel.'); }
+    $('#view').innerHTML = `<p class="msg err">Erro ao carregar: ${esc(e.message)}</p>`;
+  } finally { $('#reload').disabled = false; }
+}
+function start() {
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  const h = decodeURIComponent(location.hash.slice(1)); if (h) cur = h;
+  load();
+}
+$('#reload').addEventListener('click', load);
+$('#days').addEventListener('change', load);
+addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)) || '*'; if (data && h !== cur && data.keys.includes(h)) { cur = h; renderTabs(); render(); } });
+setInterval(() => { if (data && document.visibilityState === 'visible') load(); }, 5 * 60e3);
+
+function renderTabs() {
+  $('#tabs').innerHTML = data.keys.map((k) => {
+    const c = data.core[k];
+    const pic = k === '*' ? '<span class="all"></span>' : `<img src="${ICON(k)}" alt="">`;
+    return `<button class="tab" role="tab" aria-selected="${k === cur}" data-k="${esc(k)}">${pic}${esc(c.name)}</button>`;
+  }).join('');
+  $('#tabs').querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
+    cur = b.dataset.k; history.replaceState(null, '', cur === '*' ? location.pathname : '#' + encodeURIComponent(cur));
+    renderTabs(); render(); scrollTo({ top: 0 });
+  }));
+}
+
+// ---------- gráficos (SVG) ----------
+let chartId = 0;
+// type: 'line' | 'bar'; pts: [{d, v}]
+function chart(pts, { type = 'line', color = 'var(--s1)', label = '', unit = '' } = {}) {
+  const id = 'ch' + (++chartId);
+  if (!pts?.length) return '<div class="empty">Sem dados</div>';
+  const W = 640, H = 200, L = 34, R = 8, T = 10, B = 24;
+  const max = Math.max(1, ...pts.map((p) => p.v));
+  const nice = (m) => { const e = 10 ** Math.floor(Math.log10(m)); const f = m / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e; };
+  const top = max <= 4 ? 4 : nice(max / 4) * 4;
+  const n = pts.length, step = (W - L - R) / n;
+  const x = (i) => L + step * i + step / 2, y = (v) => T + (H - T - B) * (1 - v / top);
+  let g = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = (top / 4) * i, yy = y(v);
+    g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/>`;
+    g += `<text class="axis" x="${L - 6}" y="${yy + 4}" text-anchor="end">${fmt(v)}</text>`;
+  }
+  const every = Math.ceil(n / 8);
+  pts.forEach((p, i) => { if ((n - 1 - i) % every === 0) g += `<text class="axis" x="${x(i)}" y="${H - 6}" text-anchor="middle">${dshort(p.d)}</text>`; });
+  let marks = '';
+  if (type === 'bar') {
+    const bw = Math.max(2, Math.min(22, step - 2));
+    pts.forEach((p, i) => {
+      if (!p.v) return;
+      const h = Math.max(2, H - B - y(p.v)), x0 = x(i) - bw / 2, y0 = H - B - h, r = Math.min(4, bw / 2, h);
+      marks += `<path d="M${x0},${H - B}V${y0 + r}Q${x0},${y0} ${x0 + r},${y0}H${x0 + bw - r}Q${x0 + bw},${y0} ${x0 + bw},${y0 + r}V${H - B}Z" fill="${color}"/>`;
+    });
+  } else {
+    const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
+    marks += `<path d="${d}V${H - B}H${x(0)}Z" fill="${color}" opacity=".12"/>`;
+    marks += `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const last = pts[n - 1]; marks += `<circle cx="${x(n - 1)}" cy="${y(last.v)}" r="4" fill="${color}" stroke="var(--card)" stroke-width="2"/>`;
+  }
+  const hit = pts.map((p, i) => `<rect data-i="${i}" x="${L + step * i}" y="${T}" width="${step}" height="${H - T - B}" fill="transparent"/>`).join('');
+  queueMicrotask(() => wire(id, pts, { x, y, W, H, T, B, label, unit, color, type }));
+  return `<div class="chart" id="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${g}${marks}<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="#ffffff40" stroke-dasharray="3 3" visibility="hidden"/>${type === 'line' ? `<circle class="dot" r="5" fill="${color}" stroke="var(--card)" stroke-width="2" visibility="hidden"/>` : ''}${hit}</svg><div class="tip"></div></div>`;
+}
+function wire(id, pts, o) {
+  const el = document.getElementById(id); if (!el) return;
+  const svg = el.querySelector('svg'), tip = el.querySelector('.tip'), xh = el.querySelector('.xh'), dot = el.querySelector('.dot');
+  const show = (i) => {
+    const p = pts[i], sx = svg.clientWidth / o.W;
+    xh.setAttribute('x1', o.x(i)); xh.setAttribute('x2', o.x(i)); xh.setAttribute('visibility', 'visible');
+    if (dot) { dot.setAttribute('cx', o.x(i)); dot.setAttribute('cy', o.y(p.v)); dot.setAttribute('visibility', 'visible'); }
+    tip.innerHTML = `${dlong(p.d)}<br><b>${fmt(p.v)}</b> ${esc(o.unit)}`;
+    tip.style.display = 'block';
+    const left = Math.min(Math.max(o.x(i) * sx, 60), svg.clientWidth - 60);
+    tip.style.left = left + 'px'; tip.style.top = (Math.min(o.y(p.v), o.H - o.B - 10) * sx - 10) + 'px';
+  };
+  const hide = () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); dot?.setAttribute('visibility', 'hidden'); };
+  svg.querySelectorAll('rect[data-i]').forEach((r) => {
+    r.addEventListener('mouseenter', () => show(+r.dataset.i));
+    r.addEventListener('touchstart', () => show(+r.dataset.i), { passive: true });
+  });
+  svg.addEventListener('mouseleave', hide);
+}
+const series = (k, f) => (data.core[k].series || []).map((p) => ({ d: p.d, v: +p[f] || 0 }));
+const dlSeries = (k) => (data.downloads.series?.[k] || []).map((p) => ({ d: p.d, v: +p.units || 0 }));
+
+// ---------- blocos ----------
+function delta(a, b, label) {
+  if (b == null) return '';
+  if (!b) return a ? `<span class="delta up">novo</span> ${label}` : `<span class="faint">sem dados ${label}</span>`;
+  const p = Math.round(((a - b) / b) * 100);
+  return `<span class="delta ${p >= 0 ? 'up' : 'down'}">${p >= 0 ? '▲' : '▼'} ${Math.abs(p)}%</span> ${label}`;
+}
+const kpi = (lbl, val, sub = '') => `<div class="card kpi c3"><div class="lbl">${lbl}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+function rows(list, color = 'var(--s1)') {
+  if (!list.length) return '<div class="empty">Nada ainda</div>';
+  const max = Math.max(1, ...list.map((r) => +r.n || 0));
+  return `<div class="rows">${list.map((r) => `<div class="r"><span>${esc(r.label)}</span><span class="bar"><i style="width:${(100 * (+r.n || 0)) / max}%;background:${r.color || color}"></i></span><span class="n">${fmt(r.n)}${r.extra ? ` <span class="faint">${r.extra}</span>` : ''}</span></div>`).join('')}</div>`;
+}
+const stat = (label, v) => `<div class="stat"><span>${esc(label)}</span><b>${v}</b></div>`;
+function minutesBlock(c) {
+  if (c.has_sessions) return '';
+  return `<div class="note">Os minutos jogados começam a aparecer quando os jogos tiverem o evento de sessão (vai no próximo build de cada jogo).</div>`;
+}
+const fmin = (m) => m == null ? '–' : m >= 60 ? `${fmt(m / 60)} h ${String(Math.round(m % 60)).padStart(2, '0')} min` : `${fmt(m)} min`;
+const fsec = (s) => s == null ? '–' : s >= 60 ? `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, '0')} s` : `${Math.round(s)} s`;
+
+const EV = { open: 'Abriu o jogo', login: 'Entrada do dia', game_start: 'Começou partida', win: 'Venceu', accuse: 'Acusou', hint: 'Dica', hint_used: 'Dica', share: 'Compartilhou', daily_start: 'Desafio diário', level_start: 'Começou fase', level_win: 'Venceu fase', level_quit: 'Saiu da fase', level_restart: 'Reiniciou fase', map_open: 'Abriu o mapa', warp: 'Salto de tempo', unlock: 'Desbloqueou', mission: 'Missão', station: 'Estação', offline: 'Ganho offline', plant: 'Construção', manager: 'Gerente', boost_video: 'Vídeo de bônus', gem: 'Achou gema', pair_start: 'Dupla começou', pair_invite: 'Convite de dupla', pair_accept: 'Aceitou dupla', pair_accuse: 'Acusação em dupla', match_open: 'Abriu partida', match_end: 'Terminou partida', daily_quit: 'Saiu do desafio', session: 'Sessão' };
+const GX = { players_with_username: 'Com nome de usuário', friendships: 'Amizades', pending_requests: 'Pedidos de amizade', open_reports: 'Denúncias abertas', reports_open: 'Denúncias abertas', duels_total: 'Duelos (total)', duels_7d: 'Duelos (7 dias)', duel_players_7d: 'Jogaram duelo (7 dias)', duels_with_2plus: 'Duelos com 2+ jogadores', pairs_7d: 'Duplas criadas (7 dias)', pairs_played_7d: 'Duplas jogadas (7 dias)', pairs_won_7d: 'Duplas vencidas (7 dias)', pairs_shared_7d: 'Duplas que trocaram pista', tows_7d: 'Reboques (7 dias)', crews: 'Tripulações', crew_members: 'Membros de tripulação', max_system: 'Maior sistema', helps_7d: 'Ajudas (7 dias)', coops: 'Cooperativas', coop_members: 'Membros de cooperativa', max_mine: 'Maior mina', rooms_live: 'Salas agora', matches_24h: 'Partidas (24 h)', matches_7d: 'Partidas (7 dias)', players_7d: 'Jogadores online (7 dias)', multi_human_7d: 'Partidas com 2+ pessoas', sab_win_rate_7d: 'Vitórias do sabotador (%)' };
+
+function overview() {
+  const keys = data.keys.filter((k) => k !== '*');
+  const dl = Object.fromEntries((data.downloads.apps || []).filter((a) => a.game_id).map((a) => [a.game_id, a]));
+  const tr = keys.map((k) => {
+    const c = data.core[k], r1 = c.retention?.d1;
+    return `<tr class="click" data-k="${esc(k)}"><td><span class="gm"><img src="${ICON(k)}" alt="">${esc(c.name)}</span></td>
+      <td>${fmt(c.dau)}</td><td>${fmt(c.wau)}</td><td>${fmt(c.mau)}</td><td>${fmt(c.new_7d)}</td><td>${fmt(c.players_total)}</td>
+      <td>${c.has_sessions ? fmin(c.minutes_7d) : '–'}</td><td>${r1?.eligible ? pct(r1.back, r1.eligible) : '–'}</td>
+      <td>${fmt(c.accounts?.linked)}</td><td>${dl[k] ? fmt(dl[k].d7) : '–'}</td><td>${dl[k] ? fmt(dl[k].total) : '–'}</td></tr>`;
+  }).join('');
+  const acc = data.accounts;
+  const apps = data.downloads.apps || [];
+  return `
+  <div class="sec-title">Comparação entre os jogos</div>
+  <div class="card c12 tbl"><table>
+    <thead><tr><th>Jogo</th><th>Ativos hoje</th><th>Ativos 7 d</th><th>Ativos 30 d</th><th>Novos 7 d</th><th>Jogadores</th><th>Tempo 7 d</th><th>Volta no dia 1</th><th>Contas</th><th>Downloads 7 d</th><th>Downloads total</th></tr></thead>
+    <tbody>${tr}</tbody></table></div>
+  <div class="sec-title">Contas e downloads</div>
+  <div class="grid">
+    <div class="card c6"><h2>Contas no banco <b>${fmt(acc.total)}</b> <span class="faint">(${fmt(acc.new_7d)} novas em 7 dias)</span></h2>
+      ${rows([{ label: 'Convidado (sem login)', n: acc.guest, color: 'var(--faint)' }, { label: 'Apple', n: acc.apple, color: 'var(--s1)' }, { label: 'Google', n: acc.google, color: 'var(--s2)' }, { label: 'E-mail', n: acc.email, color: 'var(--s3)' }])}
+      <div class="sub muted" style="margin-top:10px;font-size:13px">${fmt(acc.linked)} com login (${pct(acc.linked, acc.total)}). ${fmt(acc.linked_7d)} fizeram login nos últimos 7 dias.</div></div>
+    <div class="card c6"><h2>Downloads na App Store por app</h2>
+      ${apps.length ? `<div class="tbl"><table><thead><tr><th>App</th><th>Último dia</th><th>7 dias</th><th>30 dias</th><th>Total</th></tr></thead><tbody>${apps.map((a) => `<tr><td>${esc(a.title || a.app_id)}</td><td>${fmt(a.last)}</td><td>${fmt(a.d7)}</td><td>${fmt(a.d30)}</td><td>${fmt(a.total)}</td></tr>`).join('')}</tbody></table></div>
+        <div class="sub faint" style="margin-top:8px;font-size:12px">Dados da Apple até ${data.downloads.last_day ? dlong(data.downloads.last_day) : '–'} (ela publica com 1 dia de atraso).</div>`
+        : '<div class="empty">Os downloads aparecem depois da primeira coleta diária (9h).</div>'}</div>
+    <div class="card c12"><h2>Chave dos downloads da App Store</h2>
+      <p class="muted" style="margin:0 0 10px;font-size:14px">A coleta diária no GitHub precisa de uma chave para gravar os downloads aqui. Gere uma, copie e cole no GitHub em kkraul-site › Settings › Secrets and variables › Actions › New repository secret, com o nome <b>STATS_INGEST_TOKEN</b>. Gerar uma nova chave cancela a anterior.</p>
+      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" id="gen-token" type="button">Gerar chave</button><code id="token-out" style="font-size:13px;word-break:break-all"></code></div></div>
+  </div>`;
+}
+
+function render() {
+  chartId = 0;
+  const k = cur, c = data.core[k], x = data.extra[k] || {}, isAll = k === '*';
+  const dl = isAll ? null : (data.downloads.apps || []).find((a) => a.game_id === k);
+  const dl7 = isAll ? (data.downloads.apps || []).filter((a) => a.game_id).reduce((s, a) => s + (+a.d7 || 0), 0) : dl?.d7;
+  const ret = c.retention || {};
+  const retCell = (n, lbl) => { const r = ret['d' + n] || {}; return `<div><b>${r.eligible ? pct(r.back, r.eligible) : '–'}</b><span>${lbl}<br>${fmt(r.back)} de ${fmt(r.eligible)}</span></div>`; };
+  const a = c.accounts || {}, pf = c.platform_7d || {};
+  const top = (c.top_events_7d || []).map((e) => ({ label: EV[e.name] || e.name, n: e.n }));
+  const g = x.game || {};
+  const gameStats = Object.entries(g).filter(([, v]) => v != null).map(([kk, v]) => stat(GX[kk] || kk, fmt(v))).join('');
+  const prog = [
+    x.saves != null && stat('Jogos salvos na nuvem', fmt(x.saves)),
+    x.saves_active_7d != null && stat('Salvos ativos (7 dias)', fmt(x.saves_active_7d)),
+    x.avg_level != null && stat('Nível médio', String(x.avg_level).replace('.', ',')),
+    x.max_level != null && stat('Maior nível', fmt(x.max_level)),
+    x.no_ads != null && x.no_ads > 0 && stat('Sem anúncios (comprou)', fmt(x.no_ads)),
+  ].filter(Boolean).join('');
+  const quit = (x.quit_levels || []).map((q) => ({ label: 'Nível ' + q.level, n: q.players }));
+  const days = data.days;
+
+  $('#view').innerHTML = `
+  <div class="grid" style="margin-top:8px">
+    ${kpi('Ativos hoje', fmt(c.dau), delta(c.dau, c.dau_yesterday, 'vs. ontem (' + fmt(c.dau_yesterday) + ')'))}
+    ${kpi('Ativos em 7 dias', fmt(c.wau), delta(c.wau, c.wau_prev, 'vs. 7 dias antes'))}
+    ${kpi('Ativos em 30 dias', fmt(c.mau), c.mau ? `Hoje = ${pct(c.dau, c.mau)} do mês` : '')}
+    ${kpi('Jogadores novos', fmt(c.new_today), `hoje · ${fmt(c.new_7d)} em 7 dias · ${fmt(c.new_30d)} em 30`)}
+    ${kpi('Jogadores no total', fmt(c.players_total), 'já abriram o jogo pelo menos 1 vez')}
+    ${kpi('Tempo jogado hoje', c.has_sessions ? fmin(c.minutes_today) : '–', c.has_sessions ? `${fmin(c.minutes_7d)} em 7 dias` : 'aguardando o evento de sessão')}
+    ${kpi('Sessão média', c.has_sessions ? fsec(c.avg_session_sec_7d) : '–', c.has_sessions ? `${fmt(c.sessions_7d)} sessões em 7 dias` : 'aguardando o evento de sessão')}
+    ${kpi('Downloads em 7 dias', dl7 == null ? '–' : fmt(dl7), isAll ? 'soma dos jogos na App Store' : dl ? `${fmt(dl.total)} no total` : 'ainda não está na loja')}
+  </div>
+
+  <div class="sec-title">Ao longo do tempo <small>últimos ${days} dias</small></div>
+  <div class="grid">
+    <div class="card c6"><h2>Jogadores ativos por dia</h2>${chart(series(k, 'active'), { type: 'line', color: 'var(--s1)', label: 'Ativos por dia', unit: 'ativos' })}</div>
+    <div class="card c6"><h2>Jogadores novos por dia</h2>${chart(series(k, 'new'), { type: 'bar', color: 'var(--s2)', label: 'Novos por dia', unit: 'novos' })}</div>
+    <div class="card c6"><h2>Minutos jogados por dia</h2>${c.has_sessions ? chart(series(k, 'minutes'), { type: 'bar', color: 'var(--s3)', label: 'Minutos por dia', unit: 'min' }) : '<div class="empty">Sem dados de tempo ainda</div>'}${minutesBlock(c)}</div>
+    <div class="card c6"><h2>Downloads na App Store por dia</h2>${dlSeries(k).some((p) => p.v) ? chart(dlSeries(k), { type: 'bar', color: 'var(--s7)', label: 'Downloads por dia', unit: 'downloads' }) : '<div class="empty">Sem downloads registrados no período</div>'}</div>
+  </div>
+
+  <div class="sec-title">Retenção e contas</div>
+  <div class="grid">
+    <div class="card c4"><h2>Voltam depois da 1ª vez</h2><div class="ret">${retCell(1, 'no dia 1')}${retCell(7, 'no dia 7')}${retCell(30, 'no dia 30')}</div>
+      <div class="sub faint" style="margin-top:10px;font-size:12px">Contam só os jogadores que já tiveram tempo de voltar.</div></div>
+    <div class="card c4"><h2>Contas dos jogadores</h2>
+      ${rows([{ label: 'Convidado', n: a.guest, color: 'var(--faint)' }, { label: 'Apple', n: a.apple, color: 'var(--s1)' }, { label: 'Google', n: a.google, color: 'var(--s2)' }, { label: 'E-mail', n: a.email, color: 'var(--s3)' }])}
+      <div class="sub muted" style="margin-top:10px;font-size:13px">${pct(a.linked, (a.linked || 0) + (a.guest || 0))} com login · ${fmt(a.linked_7d)} novos logins em 7 dias</div></div>
+    <div class="card c4"><h2>Onde jogaram (7 dias)</h2>
+      ${rows([{ label: 'iPhone', n: pf.app, color: 'var(--s1)' }, { label: 'Navegador (web)', n: pf.web, color: 'var(--s4)' }])}
+      ${(c.versions_7d || []).length ? `<h2 style="margin-top:16px">Versões do app</h2>${rows(c.versions_7d.map((v) => ({ label: v.v, n: v.n })), 'var(--s7)')}` : ''}</div>
+  </div>
+
+  <div class="sec-title">Engajamento <small>últimos 7 dias</small></div>
+  <div class="grid">
+    <div class="card c6"><div class="stats">
+      ${stat('Desafio diário hoje', fmt(c.daily_today))}
+      ${stat('Desafio diário (7 dias)', fmt(c.daily_7d))}
+      ${stat('Compartilhamentos', fmt(c.shares_7d))}
+      ${stat('Convites enviados', fmt(c.invites_7d))}
+      ${stat('Vídeos premiados', fmt(c.videos_7d))}
+      ${stat('Ações registradas', fmt(c.events_7d))}
+      ${stat('Ações por ativo', c.wau ? String(Math.round((10 * c.events_7d) / c.wau) / 10).replace('.', ',') : '–')}
+      ${stat('Ativos hoje / mês', c.mau ? pct(c.dau, c.mau) : '–')}
+    </div></div>
+    <div class="card c6"><h2>O que mais fizeram</h2>${rows(top)}</div>
+  </div>
+
+  ${isAll ? overview() : `
+  <div class="sec-title">Números do ${esc(c.name)}</div>
+  <div class="grid">
+    <div class="card c${quit.length ? 8 : 12}">${gameStats || prog ? `<div class="stats">${prog}${gameStats}</div>` : '<div class="empty">Sem números extras</div>'}</div>
+    ${quit.length ? `<div class="card c4"><h2>Onde pararam de jogar <span class="faint">(sem abrir há 7+ dias)</span></h2>${rows(quit, 'var(--s8, #eb6263)')}</div>` : ''}
+  </div>`}`;
+
+  $('#view').querySelectorAll('tr.click').forEach((tr) => tr.addEventListener('click', () => {
+    cur = tr.dataset.k; history.replaceState(null, '', '#' + encodeURIComponent(cur)); renderTabs(); render(); scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+  $('#gen-token')?.addEventListener('click', async (e) => {
+    if (!confirm('Gerar uma chave nova? A anterior para de funcionar.')) return;
+    e.target.disabled = true;
+    try {
+      const t = await api('/rest/v1/rpc/admin_new_ingest_token', {});
+      $('#token-out').textContent = t;
+      e.target.textContent = 'Copiar chave'; e.target.disabled = false;
+      e.target.onclick = (ev) => { ev.stopImmediatePropagation(); navigator.clipboard?.writeText(t); e.target.textContent = 'Copiada'; };
+    } catch (err) { $('#token-out').textContent = 'Erro: ' + err.message; e.target.disabled = false; }
+  }, { once: true });
+  const at = new Date(data.generated_at);
+  $('#foot').innerHTML = `Atualizado às ${at.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} (atualiza sozinho a cada 5 min). Dias contados no horário de Brasília.<br>
+    "Ativo" = abriu o jogo ou fez qualquer ação no dia. Contas de admin (${fmt(data.staff_excluded)}) não entram nos números. Cada aparelho sem login conta como um jogador convidado.`;
+}
+
+// ---------- início ----------
+if (sess) start(); else showLogin('');
+})();
+</script>
+</body>
+</html>
