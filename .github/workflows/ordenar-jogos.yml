@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '0 12 * * *' # todo dia às 9h de Brasília
   workflow_dispatch:
+    inputs:
+      days:
+        description: 'Dias de downloads para o painel (até 365)'
+        default: '40'
 
 permissions:
   contents: write
@@ -33,3 +37,13 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git commit -am "Reordenar jogos por downloads"
           git push
+      - name: Downloads diários para o painel de estatísticas
+        if: always()
+        run: node .github/scripts/stats-downloads.mjs
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_VENDOR_NUMBER: ${{ secrets.ASC_VENDOR_NUMBER }}
+          STATS_INGEST_TOKEN: ${{ secrets.STATS_INGEST_TOKEN }}
+          DAYS: ${{ github.event.inputs.days || '40' }}
