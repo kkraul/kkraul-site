@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Desafio — Ás de Ouro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/as-de-ouro/icon.png">
+<meta property="og:title" content="Desafio no Ás de Ouro">
+<meta property="og:description" content="Seu amigo venceu esta mão de paciência. Consegue fazer melhor?">
+<meta property="og:image" content="https://kkraul.com/as-de-ouro/icon.png">
+<style>
+:root{color-scheme:dark}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(ellipse at 50% -10%,#2A7A63,#124A3D 50%,#062019);color:#FFFDF6;min-height:100vh;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:40px 22px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+header img{width:64px;height:64px;border-radius:16px}
+h1{font-size:30px;margin:0;line-height:1.2;font-family:Georgia,'Times New Roman',serif;color:#E8C170} h2{font-size:20px;margin-top:32px;color:#E8C170}
+a{color:#E8C170} .muted{color:rgba(255,253,246,.7);font-size:14px}
+.card{background:rgba(6,32,25,.7);border:1px solid rgba(232,193,112,.3);border-radius:20px;padding:20px 22px;margin-top:20px}
+.btn{display:inline-block;background:linear-gradient(135deg,#F5D78E,#C8963A);color:#2A1A04;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:16px;font-size:18px}
+.btn.soon{background:rgba(255,255,255,.12);color:inherit;border:1px dashed rgba(255,255,255,.35);cursor:default}
+.big{font-size:40px;font-weight:900;color:#E8C170;margin:4px 0 10px}
+</style></head>
+<body><main><header><img src="/as-de-ouro/icon.png" alt=""><div><h1>Você foi desafiado!</h1><div class="muted">Ás de Ouro</div></div></header>
+<div class="card" style="text-align:center">
+<p id="who">Um amigo venceu esta mão de paciência e quer ver se você consegue fazer melhor.</p>
+<div class="muted" id="game">Mesma mão, mesmas cartas</div>
+<div class="big" id="time">♦</div>
+<p><a class="btn" id="open" href="asdeouro://">Jogar no Ás de Ouro</a></p>
+<p class="muted">Ainda não tem o jogo? Ele chega em breve na App Store. Depois de instalar, abra este link de novo.</p>
+</div>
+<p style="margin-top:28px"><a href="/as-de-ouro">Sobre o jogo</a> · <a href="/as-de-ouro/suporte">Suporte</a></p>
+<script>
+(function(){var q=new URLSearchParams(location.search);
+var names={klondike:'Klondike',spider:'Spider',freecell:'FreeCell',pyramid:'Pirâmide',tripeaks:'TriPeaks',golf:'Golf',yukon:'Yukon',scorpion:'Escorpião',canfield:'Canfield',fortythieves:'Quarenta Ladrões',clock:'Relógio',accordion:'Acordeão'};
+var g=q.get('g')||'',s=(q.get('s')||'').replace(/[^0-9]/g,''),t=parseInt(q.get('t')||'0',10),u=(q.get('u')||'').toLowerCase().replace(/[^a-z0-9_.]/g,'').slice(0,20),v=(q.get('v')||'').replace(/[^0-9]/g,'');
+if(!names[g]||!s)return;
+var link='asdeouro://d?g='+g+(v?'&v='+v:'')+'&s='+s+'&t='+(t||0)+(u?'&u='+u:'');
+document.getElementById('open').href=link;
+document.getElementById('game').textContent=names[g];
+if(t>0){document.getElementById('time').textContent=Math.floor(t/60)+':'+('0'+(t%60)).slice(-2);}
+if(u){document.getElementById('who').textContent='@'+u+' venceu esta mão de paciência. Consegue fazer melhor?';}
+})();
+</script></main></body></html>
