@@ -70,4 +70,4 @@ const r = await fetch(`${SB}/rest/v1/rpc/stats_ingest_downloads`, {
   body: JSON.stringify({ p_token: STATS_INGEST_TOKEN, p_rows: rows }),
 });
 if (!r.ok) { console.error('Falha ao gravar no painel:', r.status, await r.text()); process.exit(1); }
-console.log('Gravadas no painel:', await r.text());
+console.log('Downloads gravados no painel.');

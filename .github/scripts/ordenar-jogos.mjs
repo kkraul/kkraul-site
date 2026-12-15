@@ -98,7 +98,8 @@ for (let m = new Date(Date.UTC(curYear, 0, 1)); m < thisMonth; m.setUTCMonth(m.g
 }
 if (yesterday >= thisMonth) await addDaily(thisMonth, yesterday, totals);
 
-console.log('Downloads por app (Apple ID):', totals);
+// Sem contagens no log: o repositório é público e os logs das Actions também.
+console.log(`Apps com downloads: ${Object.keys(totals).length}.`);
 
 // Reordenar os cards
 const html = readFileSync(FILE, 'utf8');
@@ -111,7 +112,7 @@ const ranked = cards.map((card, i) => {
   return { card, i, id, name, n: id ? (totals[id] || 0) : -1 };
 });
 ranked.sort((a, b) => b.n - a.n || (a.name || '').localeCompare(b.name || '', 'pt-BR'));
-for (const r of ranked) console.log(`${r.name}: ${r.n < 0 ? 'em revisão (fim)' : r.n}`);
+ranked.forEach((r, i) => console.log(`${i + 1}. ${r.name}${r.n < 0 ? ' (em revisão)' : ''}`));
 const out = html.replace(m[0], m[1] + ranked.map((r) => r.card).join('\n') + m[3]);
 if (out === html) console.log('Ordem já está certa.');
 else { writeFileSync(FILE, out); console.log('Ordem atualizada.'); }
