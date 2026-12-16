@@ -29,14 +29,27 @@ function token() {
 
 let jwt = token();
 let jwtAt = Date.now();
+// A API da Apple às vezes devolve 401 (ou 429/5xx) num pedido isolado, no meio de
+// uma sequência que estava funcionando. Tenta de novo com token novo e espera crescente.
+const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+async function ascFetch(url) {
+  for (let tentativa = 1; ; tentativa++) {
+    if (Date.now() - jwtAt > 15 * 60 * 1000) { jwt = token(); jwtAt = Date.now(); }
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${jwt}`, Accept: 'application/a-gzip' } });
+    const transitorio = r.status === 401 || r.status === 429 || r.status >= 500;
+    if (!transitorio || tentativa >= 4) return r;
+    console.log(`HTTP ${r.status}; tentando de novo (${tentativa}/3).`);
+    await r.arrayBuffer().catch(() => {});
+    jwt = token(); jwtAt = Date.now();
+    await sleep(5000 * tentativa);
+  }
+}
 async function report(frequency, reportDate) {
-  if (Date.now() - jwtAt > 15 * 60 * 1000) { jwt = token(); jwtAt = Date.now(); }
   const q = new URLSearchParams({
     'filter[frequency]': frequency, 'filter[reportType]': 'SALES', 'filter[reportSubType]': 'SUMMARY',
     'filter[vendorNumber]': ASC_VENDOR_NUMBER, 'filter[reportDate]': reportDate, 'filter[version]': '1_0',
   });
-  const r = await fetch(`https://api.appstoreconnect.apple.com/v1/salesReports?${q}`,
-    { headers: { Authorization: `Bearer ${jwt}`, Accept: 'application/a-gzip' } });
+  const r = await ascFetch(`https://api.appstoreconnect.apple.com/v1/salesReports?${q}`);
   // 404: sem vendas no período ou relatório ainda não saiu. 410: relatório expirou
   // (diário 365 dias, mensal 12 meses; anual fica para sempre).
   if (r.status === 404 || r.status === 410) return null;
